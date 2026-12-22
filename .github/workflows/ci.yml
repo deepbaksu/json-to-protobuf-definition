@@ -16,8 +16,11 @@ jobs:
         with:
           node-version: '14.x'
 
-      # install protoc
-      - uses: arduino/setup-protoc@master
+      # protoc 3.20 is the last series that bundles the JavaScript generator (--js_out)
+      - uses: arduino/setup-protoc@v3
+        with:
+          version: '3.20.3'
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
       - run: npm ci
       - run: npm run lint
       - run: npm test -- --coverage
