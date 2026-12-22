@@ -4,6 +4,8 @@ on:
   push:
     branches: [master]
   pull_request:
+  # Run manually on master to publish a release (requires a valid NPM_TOKEN secret)
+  workflow_dispatch:
 
 jobs:
   build:
@@ -33,7 +35,9 @@ jobs:
       - run: npm test -- --coverage
       - uses: codecov/codecov-action@v1
 
-      - run: npx semantic-release
+      - name: Release
+        if: github.event_name == 'workflow_dispatch'
+        run: npx semantic-release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
