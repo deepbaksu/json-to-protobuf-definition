@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`json-to-protobuf cli prints a protobuf definition for JSON given on stdin 1`] = `
+"
+message Root {
+  string name = 1;
+
+  message Child {
+    int64 id = 1;
+  }
+  Child child = 2;
+}
+"
+`;
